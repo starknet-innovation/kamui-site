@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete your Kamui data</title><link rel="stylesheet" href="/style.css"></head>
+<body><main>
+<h1>Delete your Kamui data</h1>
+<p class="meta">Last updated: 1 January 2027</p>
+<p>This page is for anyone who signed in to Kamui with Facebook. It says what you can delete yourself, how to ask us to delete the rest, and what nobody can delete. The same steps work for the other sign-in services, in that service's own settings.</p>
+<p class="note"><strong>Move your assets first.</strong> Deleting your data does not close your Kamui account or move what it holds. If you sign out everywhere and can no longer sign in with Facebook, you can lose access to the account and everything in it.</p>
+
+<h2>1. What you can do yourself</h2>
+<p>Follow these steps in this order:</p>
+<ol>
+<li>Open Kamui at <code>keychain.kamui.page</code> (or <code>sepolia.kamui.page</code> for the test network). Copy your account address if you plan to ask us to delete data.</li>
+<li>Send your tokens and NFTs to another wallet.</li>
+<li>Under Sessions, choose <strong>Revoke all sessions</strong>. Apps you connected can then no longer act for your account. Wait until the list is empty before the next step.</li>
+<li>Choose <strong>Sign out</strong>. This removes this device's key and your account details from this browser. Do this on every device you used.</li>
+<li>In your browser's settings, clear the site data for the Kamui address above. This removes what stays after signing out, such as a note of which account this browser last opened.</li>
+<li>Delete any Kamui recovery file you downloaded.</li>
+<li>On Facebook, open <strong>Settings</strong>, then <strong>Apps and websites</strong>, find Kamui and choose <strong>Remove</strong>. This ends the link on Facebook's side. It does not delete anything Kamui holds.</li>
+</ol>
+
+<h2>2. Ask us to delete data on our servers</h2>
+<p>Open an issue at <a href="https://github.com/starknet-innovation/kamui-site/issues">github.com/starknet-innovation/kamui-site/issues</a>. Say only that you want your Kamui data deleted and that you want to be contacted privately. Issues are public, so <strong>do not post your account address, your name or other personal details there</strong>.</p>
+<p>Once we are in touch privately, we need your Kamui account address, and we may ask you to show that the account is yours. <strong>Never send anyone</strong> a password, a private key, a recovery file or a sign-in token. We will never ask for them.</p>
+<p>We will tell you what was deleted. If something has to be kept, we will tell you what and why.</p>
+
+<h2>3. What our servers hold</h2>
+<p>We do not store your Facebook user ID, name, email address, profile picture or sign-in token. When you sign in, Facebook gives your browser a signed token that contains your Facebook user ID for Kamui, and may contain public profile details. Our services check the token when they need it, and do not store it.</p>
+<p>What we do store is listed by account address:</p>
+<div class="wrap"><table>
+<tr><th>Data</th><th>How long</th></tr>
+<tr><td>Sessions of connected apps: account address, session public key, the app's site, its permissions and limits, and times</td><td>Removed when Kamui next loads your account after you revoke the session, or soon after it expires</td></tr>
+<tr><td>Jobs that create an account or add a device: account address, transaction details and a one-way fingerprint of the request</td><td>Until a later job clears it, 30 minutes or more after it finishes</td></tr>
+<tr><td>Records of network fees we paid: account address, app, amount and time</td><td>No automatic deletion today</td></tr>
+<tr><td>Technical logs, which can contain account addresses and transaction hashes</td><td>About 30 days</td></tr>
+<tr><td>Database backups, which contain copies of the records above except the logs</td><td>About 14 days</td></tr>
+</table></div>
+<p>After a deletion, a copy can remain in backups until they expire.</p>
+
+<h2>4. What nobody can delete</h2>
+<p>Kamui accounts live on Starknet, a public blockchain. What is written there is permanent, and neither you nor we can delete or change its history:</p>
+<ul>
+<li>your account and its address;</li>
+<li>your transactions, and the record of devices, sessions and spending limits;</li>
+<li>a one-way code made from your Facebook user ID for Kamui, Kamui's Facebook app ID and a secret value. Your Facebook user ID itself is not published, and the code cannot be turned back into it. We hold the key that produces the secret value, so if we were given a Facebook user ID for Kamui, we could work out which account belongs to it.</li>
+</ul>
+
+<footer><a href="/">Kamui</a> · <a href="/privacy">Privacy notice</a> · <a href="/terms">Terms of use</a></footer>
+</main></body></html>
